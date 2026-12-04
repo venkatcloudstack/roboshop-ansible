@@ -54,14 +54,14 @@
     ansible.builtin.pip:
       name: PyMySQL
       executable: pip3.9
-      
+
   - name: load mysql
     community.mysql.mysql_db:
       name: all
       state: import
       login_host: "{{ MYSQL_HOST }}"
       login_user: root
-      login_password: RoboShop@1 
+      login_password: "{{ mysql_root_password }}" 
       target: "{{ item }}"
     loop:
     - /app/db/schema.sql
