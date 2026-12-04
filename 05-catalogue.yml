@@ -55,8 +55,8 @@
     package:
       name: mongodb-mongosh
       state: present
-  - name: Check if the catalogue database already exists
-    shell:  mongosh --host {{ M0NGODB_HOST }} --quiet
+  - name: Check if the catalogue schema already exists
+    shell:  mongosh --host "{{ M0NGODB_HOST }}" --quiet
         --eval 'db.getMongo().getDBNames().indexOf("{{ catalogue }}")'
     register: db_check
     tags:
