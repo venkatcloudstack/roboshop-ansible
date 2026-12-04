@@ -67,7 +67,7 @@
     tags:
     - mongodb
   - name: Load the master data
-    ansible.builtin.shell: "mongosh --host {{ M0NGODB_HOST }} < {{ master_data }}"
+    ansible.builtin.shell: "mongosh --host {{ M0NGODB_HOST }} < /app/db/master-data.js"
     when: db_check.stdout | trim == "-1"
     tags:
     - mongodb
