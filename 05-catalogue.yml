@@ -60,5 +60,9 @@
         mongosh --host {{ mongodb_host }} --quiet
         --eval 'db.getMongo().getDBNames().indexOf("{{ db_name }}")'
     register: db_check
+  - name: print the output
+    debug:
+      msg: "{{ db_check }}"
+    
   
     
