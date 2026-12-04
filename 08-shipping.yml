@@ -4,8 +4,11 @@
   tasks:
   - name: Install Apache Maven
     ansible.builtin.package:
-      name: maven
+      name: "{{ item }}"
       state: present
+    loop:
+    - maven
+    - mysql
   - name: Create roboshop system user
     ansible.builtin.user:
         name: roboshop
@@ -46,6 +49,28 @@
     template:
       src: shipping.service.j2
       dest: /etc/systemd/system/shipping.service
+  - name: load mysql
+    ansible.mysql.mysql_db:
+      name: all
+      state: import
+      target: /app/db/schema.sql
+      login_host: "{{ MYSQL_HOST }}"
+      login_user: root
+      login_password: "{{ mysql_root_password }}"
+      target: "{{ item }}"
+    loop:
+    - /app/db/schema.sql
+    - /app/db/app-user.sql
+    - /app/db/master-data.sql
+
+
+
+
+
+
+
+
+
   - name: Reload systemd and restart service
     ansible.builtin.systemd_service:
       name: shipping

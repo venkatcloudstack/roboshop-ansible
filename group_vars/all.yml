@@ -10,5 +10,7 @@ RABBITMQ_HOST: rabbitmq.venkatcloudstack.shop
 SHIPPING_HOST: shipping.venkatcloudstack.shop
 PAYMENT_HOST: payment.venkatcloudstack.shop
 
+mysql_root_password: RoboShop@1
+
 
 
