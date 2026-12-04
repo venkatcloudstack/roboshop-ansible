@@ -72,7 +72,6 @@
     ansible.builtin.systemd_service:
       name: catalogue
       daemon_reload: true
-    when: unit_file.change
   - name: enable ans start catalogue
     service:
       name: catalogue
