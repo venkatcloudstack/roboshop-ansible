@@ -53,15 +53,15 @@
   - name: Install Python dependencies
     ansible.builtin.pip:
       name: PyMySQL
-      executable: pip3
-      state: present
+      executable: pip3.9
+      
   - name: load mysql
     community.mysql.mysql_db:
       name: all
       state: import
       login_host: "{{ MYSQL_HOST }}"
       login_user: root
-      login_password: "{{ mysql_root_password }}"
+      login_password: RoboShop@1 
       target: "{{ item }}"
     loop:
     - /app/db/schema.sql
