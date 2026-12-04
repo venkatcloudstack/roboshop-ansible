@@ -66,6 +66,12 @@
       msg: "{{ db_check }}"
     tags:
     - mongodb
+  - name: Load the master data
+    ansible.builtin.shell: "mongosh --host {{ mongodb_host }} < {{ master_data }}"
+    when: db_check.stdout | trim == "-1"
+    tags:
+    - mongodb
+
     
   
     
