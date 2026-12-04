@@ -2,15 +2,12 @@
   hosts: frontend
   become: yes
   tasks:
+  - name: enable nginx 1.24
+    command: dnf module enable nginx:1.24 -y
   - name: install nginx
     package:
       name: nginx
-      state: present
-  - name: enable and start nginx
-    service:
-      name: nginx
-      state: restarted
-      enabled: true
+      state: present 
   - name: Remove default Nginx HTML directory
     ansible.builtin.file:
       path: /usr/share/nginx/html
@@ -19,6 +16,10 @@
     ansible.builtin.file:
       path: /usr/share/nginx/html
       state: directory
+  - name: delete frontend.zip in tmp directory
+    file:
+      path: /tmp/frontend.zip
+      state: absent
   - name: Download the frontend content
     ansible.builtin.get_url:
       url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
@@ -28,6 +29,7 @@
       src: /tmp/frontend.zip
       dest: /usr/share/nginx/html
       remote_src: true
+
   - name: Copy Nginx reverse proxy configuration
     template:
       src: nginx.conf.j2
