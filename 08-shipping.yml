@@ -50,10 +50,9 @@
       src: shipping.service.j2
       dest: /etc/systemd/system/shipping.service
   - name: load mysql
-    ansible.mysql.mysql_db:
+    community.mysql.mysql_db:
       name: all
       state: import
-      target: /app/db/schema.sql
       login_host: "{{ MYSQL_HOST }}"
       login_user: root
       login_password: "{{ mysql_root_password }}"
