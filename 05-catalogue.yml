@@ -52,7 +52,7 @@
       src: mongo.repo
       dest: /etc/yum.repos.d/mongo.repo
   - name: install mongodb client
-    pacakge:
+    package:
       name: mongodb-mongosh
       state: present
   - name: Check if the catalogue database already exists
