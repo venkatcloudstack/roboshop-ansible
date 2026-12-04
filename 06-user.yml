@@ -7,7 +7,7 @@
   - name: install nodejs
     package:
       name: nodejs
-      state: started
+      state: present
   - name: Create roboshop system user
     ansible.builtin.user:
         name: roboshop
