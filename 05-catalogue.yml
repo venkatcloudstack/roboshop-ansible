@@ -56,8 +56,7 @@
       name: mongodb-mongosh
       state: present
   - name: Check if the catalogue database already exists
-    ansible.builtin.shell: >
-        mongosh --host {{ M0NGODB_HOST }} --quiet
+    shell:  mongosh --host {{ M0NGODB_HOST }} --quiet
         --eval 'db.getMongo().getDBNames().indexOf("{{ catalogue }}")'
     register: db_check
     tags:
