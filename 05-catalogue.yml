@@ -40,9 +40,6 @@
     community.general.npm:
       path: /app
       state: present
-  - name: Install Node.js dependencies
-    community.general.npm:
-      path: /app
   - name: Copy systemd service file from template
     ansible.builtin.template:
       src: catalogue.service.j2
