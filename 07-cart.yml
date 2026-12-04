@@ -27,7 +27,7 @@
     ansible.builtin.file:
       path: /app
       state: directory
-  - name: Download application catalogue
+  - name: Download application cart
     ansible.builtin.get_url:
       url: https://roboshop-artifacts.s3.amazonaws.com/cart-v3.zip
       dest: /tmp/cart.zip
