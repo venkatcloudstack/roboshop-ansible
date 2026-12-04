@@ -49,6 +49,12 @@
     template:
       src: shipping.service.j2
       dest: /etc/systemd/system/shipping.service
+
+  - name: Install Python dependencies
+    ansible.builtin.pip:
+      name: PyMySQL
+      executable: pip3
+      state: present
   - name: load mysql
     community.mysql.mysql_db:
       name: all
