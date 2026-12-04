@@ -1,0 +1,39 @@
+- name: configuring frontend
+  hosts: frontend
+  become: yes
+  tasks:
+  - name: install nginx
+    package:
+      name: nginx
+      state: present
+  - name: enable and start nginx
+    service:
+      name: nginx
+      state: restarted
+      enabled: true
+  - name: Remove default Nginx HTML directory
+    ansible.builtin.file:
+      path: /usr/share/nginx/html
+      state: absent
+  - name: Recreate empty Nginx HTML directory
+    ansible.builtin.file:
+      path: /usr/share/nginx/html
+      state: directory
+  - name: Download the frontend content
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
+      dest: /tmp/frontend.zip
+  - name: Extract the frontend content
+    ansible.builtin.unarchive:
+      src: /tmp/frontend.zip
+      dest: /usr/share/nginx/html
+      remote_src: 
+  - name: Copy Nginx reverse proxy configuration
+    template:
+      src: nginx.conf.j2
+      dest: /etc/nginx/nginx.conf
+  - name: Restart Nginx service
+    ansible.builtin.systemd_service:
+      name: nginx
+      state: restarted
+      enabled: true
