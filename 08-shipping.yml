@@ -67,15 +67,6 @@
     - /app/db/schema.sql
     - /app/db/app-user.sql
     - /app/db/master-data.sql
-
-
-
-
-
-
-
-
-
   - name: Reload systemd and restart service
     ansible.builtin.systemd_service:
       name: shipping
