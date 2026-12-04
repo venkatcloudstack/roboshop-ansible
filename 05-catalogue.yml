@@ -71,6 +71,16 @@
     when: db_check.stdout | trim == "-1"
     tags:
     - mongodb
+  - name: Reload systemd and restart service
+    ansible.builtin.systemd_service:
+      name: catalogue
+      daemon_reload: true
+    when: unit_file.change
+  - name: enable ans start catalogue
+    service:
+      name: catalogue
+      state: restarted
+      enabled: true
 
     
   
