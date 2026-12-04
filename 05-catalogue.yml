@@ -51,7 +51,7 @@
     copy:
       src: mongo.repo
       dest: /etc/yum.repos.d/mongo.repo
-  - name: install mongodb-client
+  - name: install mongodb client
     pacakge:
       name: mongodb-mongosh
       state: present
