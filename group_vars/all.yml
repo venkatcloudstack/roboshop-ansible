@@ -3,3 +3,12 @@ ansible_password: DevOps321
 M0NGODB_HOST: mongodb.venkatcloudstack.shop
 REDIS_HOST: redis.venkatcloudstack.shop
 CATALOGUE_HOST: catalogue.venkatcloudstack.shop
+MYSQL_HOST: mysql.venkatcloudstack.shop
+CART_HOST: cart.venkatcloudstack.shop
+USER_HOST: user.venkatcloudstack.shop
+RABBITMQ_HOST: rabbitmq.venkatcloudstack.shop
+SHIPPING_HOST: shipping.venkatcloudstack.shop
+PAYMENT_HOST: payment.venkatcloudstack.shop
+
+
+

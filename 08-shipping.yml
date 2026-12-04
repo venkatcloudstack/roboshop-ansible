@@ -41,4 +41,17 @@
   - name: move shipping jar
     command: mv target/shipping-1.0.jar shipping.jar
     args:
-      chdir: /app
+      chdir: /app 
+  - name: copy systemd service from template
+    template:
+      src: shipping.service.j2
+      dest: /etc/systemd/system/shipping.service
+  - name: Reload systemd and restart service
+    ansible.builtin.systemd_service:
+      name: shipping
+      daemon_reload: true
+  - name: enable and start cart
+    service:
+      name: shipping
+      state: restarted
+      enabled: true
